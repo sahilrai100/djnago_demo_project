@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        th,td{
+            color:white;
+            
+        }
+    </style>
+</head>
+<center>
+  <body style="background-color:black">
+     <h1 style="color:aqua;">Py Spider star students data</h1>
+    <table border=''>
+
+  <tr>
+    <th>s_no</th>
+    <th>name</th>
+    <th>age</th>
+    <th>degree</th>
+    <th>branch</th>
+    <th>percentage</th>
+    <th>mock_rating</th>
+  </tr>
+  {% for student in students %}
+  {% if  student.mock_rating == '*' and student.branch == 'py' %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{student.name}}</td>
+    <td>{{student.age}}</td>
+    <td>{{student.degree}}</td>
+    <td>{{student.branch}}</td>
+    <td>{{student.percentage}} %</td>
+    <td>{{student.mock_rating}}</td>
+
+  </tr>
+{% endif %}
+{% endfor %}
+
+</table>
+<form action="home" method="POST" style="margin-top:20px">
+    {% csrf_token %}
+    <button name="home">home</button>
+</form>
+</center>
+</body>
+</html>

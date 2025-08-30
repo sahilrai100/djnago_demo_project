@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+{% load static %}   
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static "css/homestyle.css" %}">
+</head>
+<body>
+    <hr>
+    <section>
+<h1 styl="">welcome to my page</h1> 
+    </section>
+    <hr>
+    <div >
+   <img style="height:226px" src="{% static "pictures/pyspuder.jpg" %}" alt="">
+    <img src="{% static "pictures/qspider.png" %}" alt="">
+
+    </div>
+    <div id="locationdiv">
+       <p style="color:white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit quibusdam veniam totam eaque deserunt amet suscipit. Aut dolore maiores nihil? Hic perspiciatis amet nemo quidem sint numquam quibusdam fugiat earum?
+       Commodi aperiam soluta porro saepe blanditiis, amet minima, corporis dignissimos excepturi distinctio placeat quod recusandae cum id ratione reprehenderit nam ipsam ducimus nihil doloremque. Ex veritatis est praesentium aliquam voluptatibus?
+       Laborum quam libero sunt praesentium minus nobis corrupti deleniti quaerat culpa tempore, voluptates temporibus officia placeat itaque. Recusandae reiciendis accusantium, dolor hic animi, earum dolore velit, aperiam atque distinctio facilis!</p>
+         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.9741072857!2d77.59737927484022!3d12.909385687400317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae151b3130c10d%3A0x8650ca9c45801d84!2sQSpiders%20BTM%20-%20Software%20Testing%20Training%20%26%20Placement%20Institute!5e0!3m2!1sen!2sin!4v1752436866644!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+         <a href="#" style="color:red text-decoration:none">view on website</a>
+    </div>
+  
+    <script src={% static "javascript/first.js" %}></script>
+   
+<hr>
+<div id="div2">
+    <h1>student details</h1>
+</div>
+
+      {% csrf_token %}
+<div id="div3">
+
+    <table border=''>
+  <tr>
+    <th>s_no</th>
+    <th>name</th>
+    <th>age</th>
+    <th>degree</th>
+    <th>branch</th>
+    <th>percentage</th>
+    <th>mock_rating</th>
+  </tr>
+  {% for student in students %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{student.name}}</td>
+    <td>{{student.age}}</td>
+    <td>{{student.degree}}</td>
+    <td>{{student.branch}}</td>
+    <td>{{student.percentage}} %</td>
+    <td>{{student.mock_rating}}</td>
+  </tr>
+{% endfor %}
+</table>
+
+
+</div>
+
+<div id="buttondiv">
+    <form action="pyspider" method="POST">
+        {% csrf_token %}
+           <button name="pybtn">py spider</button>
+    </form>
+    <form action="qspider" method="POST">
+        {% csrf_token %}
+            <button name="qbtn" >q spider</button>
+    </form>
+
+</div>
+
+<hr>
+<footer>
+    <ul>
+        <li>terms and conditions</li>
+        <li>faq</li>
+        <li>join us ❤️</li>
+        <li>know more..</li>
+    </ul>
+</footer>
+
+
+  
+  
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static "css/qspider.css" %}">
+</head>
+<body>
+     <h1 style="color:aqua;">Q Spider students data</h1>
+    <table border=''>
+  <tr>
+    <th>s_no</th>
+    <th>name</th>
+    <th>age</th>
+    <th>degree</th>
+    <th>branch</th>
+    <th>percentage</th>
+    <th>mock_rating</th>
+  </tr>
+  {% for student in students %}
+
+  {% if student.branch == 'q' %}
+  
+
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{student.name}}</td>
+    <td>{{student.age}}</td>
+    <td>{{student.degree}}</td>
+    <td>{{student.branch}}</td>
+    <td>{{student.percentage}} %</td>
+    <td>{{student.mock_rating}}</td>
+    
+
+  </tr>
+{% endif %}
+{% endfor %}
+
+</table>
+<h1></h1>
+<div>
+    <form action="qstar" method="POST">
+    {% csrf_token %}
+    <button name="star">star</button>
+   
+</form>
+<form action="home" method="POST">
+    {% csrf_token %}
+    <button name="home">home</button>
+</form>
+</div>
+
+</body>
+</html>
